@@ -1,1 +1,0 @@
-{"name": "Studio", "short_name": "Studio", "start_url": "./", "display": "standalone", "background_color": "#FBF6EA", "theme_color": "#C9A227", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}]}
