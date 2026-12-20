@@ -1528,6 +1528,44 @@
   @keyframes fxPlay { to { background-position: calc(var(--n) * -1 * var(--w)) 0; } }
   @keyframes fxFade { 0%, 70% { opacity: .96; } 100% { opacity: 0; } }
 </style>
+<style id="redesign-v2">
+/* ===== Redesign layer v2 (additive, keeps all original logic) ===== */
+body{letter-spacing:.1px}
+.page{padding-bottom:104px}
+.nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);background:linear-gradient(180deg,rgba(7,29,38,.86),rgba(7,29,38,.62))!important;border:1px solid var(--panel-border)!important;border-radius:20px!important;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.brand{background:linear-gradient(90deg,var(--amber-accent),#fff1c2,var(--aqua-glow));-webkit-background-clip:text;background-clip:text;color:transparent!important;font-weight:900;letter-spacing:1.6px}
+.card-3d,.info-card,.chat-panel,.contact-card{background:linear-gradient(155deg,rgba(14,56,69,.78),rgba(6,24,31,.92))!important;border:1px solid var(--panel-border)!important;border-radius:22px!important;box-shadow:0 14px 38px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.07)!important;transition:transform .25s ease,box-shadow .25s ease}
+@media(hover:hover){.card-3d:hover{transform:translateY(-3px);box-shadow:0 20px 46px rgba(0,0,0,.45),0 0 0 1px var(--accent-border)!important}}
+.btn-primary,.saas-cta-pill{background:linear-gradient(135deg,var(--amber-accent),#ffe08a)!important;color:#1b1200!important;font-weight:800;border:0!important;box-shadow:0 8px 22px rgba(246,166,59,.32);transition:transform .15s ease,filter .15s ease}
+.btn-primary:active,.btn-secondary:active,.btn-fly:active,.nav-btn:active{transform:scale(.96)}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-secondary,.nav-btn,.sound-toggle,.saas-ghost-pill{border-radius:999px!important;backdrop-filter:blur(6px)}
+.field,input,textarea,select{border-radius:14px!important;transition:border-color .2s,box-shadow .2s}
+.field:focus,input:focus,textarea:focus{outline:none;border-color:var(--amber-accent)!important;box-shadow:0 0 0 3px rgba(246,166,59,.22)}
+.welcome-title{background:linear-gradient(90deg,#fff,var(--mint-light),var(--amber-accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bubble{border-radius:18px!important}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:var(--panel-border);border-radius:9px}
+html{scroll-padding-top:84px}
+/* admin */
+#owner-dashboard .saas-topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);border-radius:18px}
+#owner-dashboard .owner-box,#owner-dashboard .admin-toffee-dock-strip,#owner-dashboard .saas-wave-banner{border-radius:20px!important;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+#owner-dashboard .saas-kpi-item{border-radius:16px;transition:transform .2s}
+#owner-dashboard .saas-kpi-item:hover{transform:translateY(-2px)}
+/* new components */
+#x-prog{position:fixed;left:0;top:0;height:3px;width:0;z-index:200;background:linear-gradient(90deg,var(--amber-accent),var(--aqua-glow));box-shadow:0 0 10px var(--amber-accent)}
+#x-dock{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:40;display:flex;gap:2px;padding:6px;border-radius:24px;background:rgba(7,29,38,.82);backdrop-filter:blur(16px);border:1px solid var(--panel-border);box-shadow:0 14px 34px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);max-width:96vw}
+#x-dock.on{transform:translate(-50%,0)}
+#x-dock button{display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;color:var(--muted);font-size:10px;font-weight:700;padding:6px 9px;border-radius:16px;cursor:pointer}
+#x-dock button span{font-size:17px}#x-dock button:active{background:rgba(255,255,255,.1)}
+.x-chip{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;color:var(--amber-accent);border:1px solid var(--accent-border);background:rgba(246,166,59,.1)}
+.x-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.x-card{margin:14px 0;padding:16px;border-radius:20px;background:linear-gradient(155deg,rgba(18,40,80,.7),rgba(8,16,36,.9));border:1px solid rgba(147,197,253,.25)}
+.x-card h3{font-size:14px;color:#93c5fd;margin-bottom:8px}
+.x-bars{display:flex;align-items:flex-end;gap:7px;height:90px;margin:8px 0 20px}
+.x-bars div{flex:1;border-radius:7px 7px 0 0;background:linear-gradient(var(--amber-accent),var(--aqua-glow));min-height:4px;position:relative}
+.x-bars small{position:absolute;left:0;right:0;bottom:-17px;text-align:center;font-size:10px;color:#cbd5e1}
+.x-flt{width:100%;margin:8px 0;padding:10px 12px;background:rgba(0,0,0,.35);border:1px solid rgba(147,197,253,.25);color:inherit}
+</style>
 </head>
 <body>
   <canvas id="bg-canvas"></canvas>
@@ -4176,5 +4214,47 @@
     });
   })();
   </script>
+<script id="redesign-v2-js">
+(()=>{try{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const pb=document.createElement('div');pb.id='x-prog';document.body.appendChild(pb);
+addEventListener('scroll',()=>{const h=document.documentElement;pb.style.width=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100)+'%'},{passive:true});
+/* bottom dock */
+const it=[['🧩','Work','#work-card'],['🤖','Chat','#chat-section'],['🎮','Play','#ns-play'],['💡','Tips','#ns-tips'],['✉️','Contact','#bottom-contact']];
+const dock=document.createElement('nav');dock.id='x-dock';
+dock.innerHTML=it.map(i=>`<button data-s="${i[2]}"><span>${i[0]}</span>${i[1]}</button>`).join('')+'<button data-top><span>⬆️</span>Top</button>';
+document.body.appendChild(dock);
+dock.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-top'))return scrollTo({top:0,behavior:'smooth'});const t=$(b.dataset.s);if(t)(t.closest('.card-3d')||t).scrollIntoView({behavior:'smooth',block:'start'})};
+let raf=0;const vis=()=>{raf=0;const w=$('#welcome-screen'),o=$('#owner-dashboard'),c=$('#chess-screen');
+ dock.classList.toggle('on',!!(w&&w.classList.contains('hidden'))&&!(o&&o.classList.contains('active'))&&!(c&&c.classList.contains('active')))};
+vis();new MutationObserver(()=>{raf||(raf=requestAnimationFrame(vis))}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+/* streak chip */
+try{const K='x_streak_v1',d=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString();let s=JSON.parse(localStorage.getItem(K)||'{"n":0,"d":""}');
+ if(s.d!==d){s.n=s.d===y?s.n+1:1;s.d=d;localStorage.setItem(K,JSON.stringify(s))}
+ const b=$('#active-user-badge');if(b){const c=document.createElement('span');c.className='x-chip';c.textContent='🔥 '+s.n+' day'+(s.n>1?'s':'');c.title='Your visit streak on this device';b.after(c)}}catch(e){}
+/* tips: copy + share */
+const nt=$('#ns-next-tip');if(nt){const r=document.createElement('div');r.className='x-row';
+ const cp=document.createElement('button');cp.className='btn-secondary';cp.textContent='📋 Copy tip';
+ cp.onclick=async()=>{try{await navigator.clipboard.writeText($('#ns-tip-text').textContent.trim());cp.textContent='✅ Copied'}catch(e){cp.textContent='Copy failed'}setTimeout(()=>cp.textContent='📋 Copy tip',1400)};
+ const sh=document.createElement('button');sh.className='btn-secondary';sh.textContent='📤 Share site';
+ sh.onclick=async()=>{const d={title:document.title,text:'Check out this studio!',url:location.href.split('#')[0]};try{navigator.share?await navigator.share(d):(await navigator.clipboard.writeText(d.url),sh.textContent='✅ Link copied')}catch(e){}setTimeout(()=>sh.textContent='📤 Share site',1600)};
+ r.append(cp,sh);nt.parentNode.insertBefore(r,nt.nextSibling)}
+/* admin insights */
+const adm=$('#owner-dashboard'),logs=$('#owner-login-logs'),mail=$('#owner-mailbox-list');
+if(adm&&logs){const card=document.createElement('div');card.className='x-card';
+ card.innerHTML='<h3>📈 Logins · last 7 days</h3><div class="x-bars" id="x-bars"></div><div class="x-row"><button class="saas-ghost-pill" id="x-csv">⬇️ Export logins CSV</button></div>';
+ const anchor=$('.saas-wave-banner',adm);anchor?anchor.after(card):adm.appendChild(card);
+ const M={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+ const chart=()=>{const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5);return{k:d.toDateString(),l:d.toLocaleDateString('en-GB',{weekday:'short'}).slice(0,2),n:0}});
+  [...logs.children].forEach(c=>{const m=c.textContent.match(/(\d{1,2})\s([A-Za-z]{3})\s(\d{4})/);if(m){const k=new Date(+m[3],M[m[2]],+m[1]).toDateString(),d=days.find(x=>x.k===k);if(d)d.n++}});
+  const mx=Math.max(1,...days.map(d=>d.n));$('#x-bars').innerHTML=days.map(d=>`<div style="height:${d.n/mx*100}%"><small>${d.l} ${d.n}</small></div>`).join('')};
+ chart();new MutationObserver(chart).observe(logs,{childList:true,subtree:true});
+ $('#x-csv').onclick=()=>{const rows=[['entry']].concat([...logs.children].map(c=>[c.innerText.replace(/\s*\n\s*/g,' | ').replace(/Delete$/,'').trim()]));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>'"'+r[0].replace(/"/g,'""')+'"').join('\n')],{type:'text/csv'}));a.download='logins.csv';a.click()};
+ const filt=(list,ph)=>{if(!list)return;const i=document.createElement('input');i.className='x-flt';i.placeholder=ph;
+  i.oninput=()=>{const v=i.value.toLowerCase();[...list.children].forEach(c=>c.style.display=c.textContent.toLowerCase().includes(v)?'':'none')};list.parentNode.insertBefore(i,list)};
+ filt(logs,'🔎 Search logins…');filt(mail,'🔎 Search messages…')}
+}catch(e){console.warn('redesign layer',e)}})();
+</script>
 </body>
 </html>
