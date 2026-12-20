@@ -1565,6 +1565,9 @@ html{scroll-padding-top:84px}
 .x-bars div{flex:1;border-radius:7px 7px 0 0;background:linear-gradient(var(--amber-accent),var(--aqua-glow));min-height:4px;position:relative}
 .x-bars small{position:absolute;left:0;right:0;bottom:-17px;text-align:center;font-size:10px;color:#cbd5e1}
 .x-flt{width:100%;margin:8px 0;padding:10px 12px;background:rgba(0,0,0,.35);border:1px solid rgba(147,197,253,.25);color:inherit}
+.x-pw{position:relative;width:100%}.x-pw input{width:100%;padding-right:48px!important}
+.x-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:18px;line-height:1;padding:8px;cursor:pointer;color:var(--muted);border-radius:50%}
+.x-eye:active{background:rgba(255,255,255,.12)}
 </style>
 </head>
 <body>
@@ -4254,6 +4257,10 @@ if(adm&&logs){const card=document.createElement('div');card.className='x-card';
  const filt=(list,ph)=>{if(!list)return;const i=document.createElement('input');i.className='x-flt';i.placeholder=ph;
   i.oninput=()=>{const v=i.value.toLowerCase();[...list.children].forEach(c=>c.style.display=c.textContent.toLowerCase().includes(v)?'':'none')};list.parentNode.insertBefore(i,list)};
  filt(logs,'🔎 Search logins…');filt(mail,'🔎 Search messages…')}
+/* password show/hide */
+$$('input[type=password]').forEach(i=>{if(i.dataset.eye)return;i.dataset.eye=1;const w=document.createElement('div');w.className='x-pw';i.parentNode.insertBefore(w,i);w.appendChild(i);
+ const b=document.createElement('button');b.type='button';b.className='x-eye';b.setAttribute('aria-label','Show password');b.textContent='👁️';
+ b.onclick=()=>{const h=i.type==='password';i.type=h?'text':'password';b.textContent=h?'🙈':'👁️';b.setAttribute('aria-label',h?'Hide password':'Show password');i.focus()};w.appendChild(b)});
 }catch(e){console.warn('redesign layer',e)}})();
 </script>
 </body>
