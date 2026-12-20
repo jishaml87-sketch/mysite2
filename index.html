@@ -2012,6 +2012,7 @@ html{scroll-padding-top:84px}
           db: fsM.getFirestore(app),
           signInWithEmailAndPassword: authM.signInWithEmailAndPassword,
           signOut: authM.signOut,
+          updatePassword: authM.updatePassword,
           setPersistence: authM.setPersistence,
           browserSessionPersistence: authM.browserSessionPersistence,
           doc: fsM.doc, getDoc: fsM.getDoc, setDoc: fsM.setDoc,
@@ -2021,6 +2022,7 @@ html{scroll-padding-top:84px}
         };
       } catch (_) { return null; }
     })(), new Promise((r) => setTimeout(() => r(null), 8000))]);
+    window.__studioFB = FB;
 
     const STORAGE_KEYS = {
       CURRENT_USER: "toffee_studio_current_user_v10",
@@ -4256,7 +4258,16 @@ if(adm&&logs){const card=document.createElement('div');card.className='x-card';
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>'"'+r[0].replace(/"/g,'""')+'"').join('\n')],{type:'text/csv'}));a.download='logins.csv';a.click()};
  const filt=(list,ph)=>{if(!list)return;const i=document.createElement('input');i.className='x-flt';i.placeholder=ph;
   i.oninput=()=>{const v=i.value.toLowerCase();[...list.children].forEach(c=>c.style.display=c.textContent.toLowerCase().includes(v)?'':'none')};list.parentNode.insertBefore(i,list)};
- filt(logs,'🔎 Search logins…');filt(mail,'🔎 Search messages…')}
+ filt(logs,'🔎 Search logins…');filt(mail,'🔎 Search messages…');
+ const pc=document.createElement('div');pc.className='x-card';
+ pc.innerHTML='<h3>🔑 Change admin password</h3><input class="x-flt" id="x-pe" type="email" placeholder="Admin Gmail" autocomplete="username"><input class="x-flt" id="x-pn" type="password" placeholder="New password (min 6 characters)" autocomplete="new-password"><div class="x-row"><button class="saas-cta-pill" id="x-pb" type="button">Update password</button></div><p id="x-pm" style="font-size:12px;margin-top:8px;color:#cbd5e1"></p>';
+ card.after(pc);
+ $('#x-pb').onclick=async()=>{const m=$('#x-pm'),em=$('#x-pe').value.trim().toLowerCase(),pw=$('#x-pn').value,say=(t,ok)=>{m.textContent=t;m.style.color=ok?'#6be0a8':'#ff6b85'};
+  if(!em||!pw)return say('Enter the admin Gmail and the new password.');if(pw.length<6)return say('New password must be at least 6 characters.');
+  const fb=await window.__studioFB;const u=fb&&fb.auth.currentUser;if(!u)return say('You are not signed in as admin. Lock the console and log in again.');
+  if((u.email||'').toLowerCase()!==em)return say('That Gmail does not match the admin account.');
+  try{await fb.updatePassword(u,pw);$('#x-pn').value='';say('Password updated. Use it next time you log in.',1)}
+  catch(e){say(e&&e.code==='auth/requires-recent-login'?'For safety, lock the console, log in again, then retry.':e&&e.code==='auth/weak-password'?'That password is too weak.':'Could not update password. Try again.')}}}
 /* password show/hide */
 $$('input[type=password]').forEach(i=>{if(i.dataset.eye)return;i.dataset.eye=1;const w=document.createElement('div');w.className='x-pw';i.parentNode.insertBefore(w,i);w.appendChild(i);
  const b=document.createElement('button');b.type='button';b.className='x-eye';b.setAttribute('aria-label','Show password');b.textContent='👁️';
